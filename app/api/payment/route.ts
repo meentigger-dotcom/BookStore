@@ -3,6 +3,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import prisma from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
+import { expireOverdueOrders } from "@/lib/orders";
 
 /**
  * POST /api/payment — อัปโหลดสลิปชำระเงิน (multipart/form-data)
@@ -53,16 +54,31 @@ export async function POST(request: Request) {
     }
 
     // ตรวจสอบว่าเป็นคำสั่งซื้อของตัวเอง และยังไม่ถูกยกเลิก
+    await expireOverdueOrders(user.cus_id);
     const order = await prisma.tb_order.findFirst({
       where: { order_id: orderId, cus_id: user.cus_id },
-      select: { order_id: true, order_status: true, total_price: true },
+      select: {
+        order_id: true,
+        order_status: true,
+        total_price: true,
+        payment_due: true,
+      },
     });
     if (!order) {
       return NextResponse.json({ error: "ไม่พบคำสั่งซื้อ" }, { status: 404 });
     }
     if (order.order_status === "ยกเลิก") {
       return NextResponse.json(
-        { error: "คำสั่งซื้อนี้ถูกยกเลิกแล้ว" },
+        {
+          error:
+            "คำสั่งซื้อนี้ถูกยกเลิกแล้ว (เกินกำหนดชำระเงินหรือถูกยกเลิกโดยร้าน)",
+        },
+        { status: 409 }
+      );
+    }
+    if (!["รอชำระเงิน", "รอตรวจสอบ"].includes(order.order_status)) {
+      return NextResponse.json(
+        { error: `คำสั่งซื้อนี้อยู่ในสถานะ "${order.order_status}" ไม่สามารถแนบสลิปได้` },
         { status: 409 }
       );
     }

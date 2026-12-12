@@ -6,6 +6,7 @@ import { fmt } from "@/lib/book";
 
 type Order = {
   order_id: number;
+  order_code: string | null;
   total_price: string | number;
   order_status: string;
   order_date: string;
@@ -50,6 +51,7 @@ export default function AdminOrdersList() {
     const okQ =
       !q.trim() ||
       String(o.order_id).includes(q.trim()) ||
+      (o.order_code ?? "").toLowerCase().includes(q.trim().toLowerCase()) ||
       o.tb_customer.cus_name.toLowerCase().includes(q.trim().toLowerCase()) ||
       o.tb_customer.email.toLowerCase().includes(q.trim().toLowerCase());
     return okStatus && okQ;
@@ -109,7 +111,7 @@ export default function AdminOrdersList() {
                 return (
                   <tr key={o.order_id}>
                     <td>
-                      <b>{o.order_id}</b>
+                      <b>{o.order_code ?? o.order_id}</b>
                     </td>
                     <td>
                       {o.tb_customer.cus_name}

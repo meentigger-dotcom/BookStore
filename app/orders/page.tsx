@@ -7,6 +7,7 @@ import { fmt } from "@/lib/book";
 
 type OrderRow = {
   order_id: number;
+  order_code: string | null;
   total_price: string | number;
   order_status: string;
   order_date: string;
@@ -81,7 +82,7 @@ export default function OrdersPage() {
           {orders.map((o) => (
             <Link key={o.order_id} href={`/orders/${o.order_id}`} className="list-card">
               <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
-                <b>คำสั่งซื้อ #{o.order_id}</b>
+                <b>คำสั่งซื้อ {o.order_code ?? `#${o.order_id}`}</b>
                 <span className={statusClass(o.order_status)}>{o.order_status}</span>
               </div>
               <p style={{ marginTop: 4 }}>

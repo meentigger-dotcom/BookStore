@@ -39,10 +39,34 @@ export default function CheckoutPage() {
 
   const [mode, setMode] = useState<"pick" | "new">("pick");
   const [pickedId, setPickedId] = useState<number | null>(null);
-  const [newDetail, setNewDetail] = useState("");
   const [newPhone, setNewPhone] = useState("");
+  const [addressLine, setAddressLine] = useState("");
+  const [province, setProvince] = useState("");
+  const [district, setDistrict] = useState("");
+  const [subdistrict, setSubdistrict] = useState("");
+  const [postcode, setPostcode] = useState("");
+
+  const [provinces, setProvinces] = useState<string[]>([]);
+  const [districts, setDistricts] = useState<string[]>([]);
+  const [subdistricts, setSubdistricts] = useState<
+    Array<{ name: string; postcode: string }>
+  >([]);
+
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  // โหลดรายชื่อจังหวัด
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch("/api/address");
+        const data = await res.json();
+        setProvinces(data.provinces ?? []);
+      } catch {
+        setProvinces([]);
+      }
+    })();
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -123,8 +147,16 @@ export default function CheckoutPage() {
       setError("กรุณาเลือกที่อยู่สำหรับจัดส่ง");
       return;
     }
-    if (mode === "new" && (!newDetail.trim() || !newPhone.trim())) {
-      setError("กรุณากรอกที่อยู่และเบอร์โทรศัพท์ผู้รับให้ครบ");
+    if (
+      mode === "new" &&
+      (!addressLine.trim() ||
+        !newPhone.trim() ||
+        !province ||
+        !district ||
+        !subdistrict ||
+        !postcode)
+    ) {
+      setError("กรุณากรอกที่อยู่ให้ครบ (บ้านเลขที่/ซอย + จังหวัด/อำเภอ/ตำบล)");
       return;
     }
     if (hasStockIssue) {
@@ -146,7 +178,11 @@ export default function CheckoutPage() {
             ? { address_id: pickedId }
             : {
                 new_address: {
-                  detail: newDetail.trim(),
+                  line: addressLine.trim(),
+                  subdistrict,
+                  district,
+                  province,
+                  postcode,
                   phone: newPhone.trim(),
                 },
               }),
@@ -273,14 +309,103 @@ export default function CheckoutPage() {
             {mode === "new" && (
               <>
                 <label>
-                  ที่อยู่ผู้รับ
+                  บ้านเลขที่ / ซอย / ถนน
                   <textarea
-                    value={newDetail}
-                    onChange={(e) => setNewDetail(e.target.value)}
-                    rows={3}
-                    placeholder="บ้านเลขที่ ซอย ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"
+                    value={addressLine}
+                    onChange={(e) => setAddressLine(e.target.value)}
+                    rows={2}
+                    placeholder="เช่น 123/45 ซอยสุขุมวิท 10"
                   />
                 </label>
+
+                <div className="form-grid">
+                  <label>
+                    จังหวัด
+                    <select
+                      value={province}
+                      onChange={async (e) => {
+                        const p = e.target.value;
+                        setProvince(p);
+                        setDistrict("");
+                        setSubdistrict("");
+                        setPostcode("");
+                        setDistricts([]);
+                        setSubdistricts([]);
+                        if (p) {
+                          const res = await fetch(
+                            `/api/address?province=${encodeURIComponent(p)}`
+                          );
+                          const data = await res.json();
+                          setDistricts(data.districts ?? []);
+                        }
+                      }}
+                    >
+                      <option value="">— เลือกจังหวัด —</option>
+                      {provinces.map((p) => (
+                        <option key={p}>{p}</option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label>
+                    อำเภอ / เขต
+                    <select
+                      value={district}
+                      disabled={!province}
+                      onChange={async (e) => {
+                        const d = e.target.value;
+                        setDistrict(d);
+                        setSubdistrict("");
+                        setPostcode("");
+                        setSubdistricts([]);
+                        if (d && province) {
+                          const res = await fetch(
+                            `/api/address?province=${encodeURIComponent(
+                              province
+                            )}&district=${encodeURIComponent(d)}`
+                          );
+                          const data = await res.json();
+                          setSubdistricts(data.subdistricts ?? []);
+                        }
+                      }}
+                    >
+                      <option value="">— เลือกอำเภอ —</option>
+                      {districts.map((d) => (
+                        <option key={d}>{d}</option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label>
+                    ตำบล / แขวง
+                    <select
+                      value={subdistrict}
+                      disabled={!district}
+                      onChange={(e) => {
+                        const s = e.target.value;
+                        setSubdistrict(s);
+                        const found = subdistricts.find((x) => x.name === s);
+                        setPostcode(found?.postcode ?? "");
+                      }}
+                    >
+                      <option value="">— เลือกตำบล —</option>
+                      {subdistricts.map((s) => (
+                        <option key={s.name}>{s.name}</option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label>
+                    รหัสไปรษณีย์ (อัตโนมัติ)
+                    <input
+                      value={postcode}
+                      readOnly
+                      placeholder="เลือกตำบลเพื่อแสดง"
+                      style={{ background: "#faf8f7" }}
+                    />
+                  </label>
+                </div>
+
                 <label>
                   เบอร์โทรศัพท์ผู้รับ
                   <input

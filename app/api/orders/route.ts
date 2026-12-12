@@ -2,6 +2,13 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { priceOf } from "@/lib/book";
+import {
+  nextOrderCode,
+  paymentDueAt,
+  expireOverdueOrders,
+  PAYMENT_WINDOW_HOURS,
+} from "@/lib/orders";
+import { validateThaiAddress } from "@/lib/thai-address";
 
 export const ORDER_STATUS = {
   WAIT_PAYMENT: "รอชำระเงิน",
@@ -19,6 +26,9 @@ export async function GET() {
     if (!user) {
       return NextResponse.json({ error: "ยังไม่ได้เข้าสู่ระบบ" }, { status: 401 });
     }
+
+    // ยกเลิกออเดอร์ที่เลยกำหนดชำระก่อน แล้วค่อยแสดงผล
+    await expireOverdueOrders(user.cus_id);
 
     const orders = await prisma.tb_order.findMany({
       where: { cus_id: user.cus_id },
@@ -85,20 +95,75 @@ export async function POST(request: Request) {
       );
     }
 
-    // เลือกที่อยู่: ส่ง address_id มา หรือกรอกที่อยู่ใหม่
+    // เลือกที่อยู่: ส่ง address_id มา หรือกรอกที่อยู่ใหม่ (แบบแยกฟิลด์)
     const addressId = body.address_id ? Number(body.address_id) : null;
-    const newAddress = body.new_address
+    const raw = body.new_address;
+    const newAddress = raw
       ? {
-          detail: String(body.new_address.detail ?? "").trim(),
-          phone: String(body.new_address.phone ?? "").trim(),
+          line: String(raw.line ?? raw.detail ?? "").trim(),
+          subdistrict: String(raw.subdistrict ?? "").trim(),
+          district: String(raw.district ?? "").trim(),
+          province: String(raw.province ?? "").trim(),
+          postcode: String(raw.postcode ?? "").trim(),
+          phone: String(raw.phone ?? "").trim(),
         }
       : null;
 
-    if (!addressId && (!newAddress || !newAddress.detail || !newAddress.phone)) {
+    const structured =
+      newAddress &&
+      newAddress.subdistrict &&
+      newAddress.district &&
+      newAddress.province &&
+      newAddress.postcode;
+
+    if (!addressId && (!newAddress || !newAddress.line || !newAddress.phone)) {
       return NextResponse.json(
         { error: "กรุณาเลือกที่อยู่หรือกรอกที่อยู่ใหม่" },
         { status: 400 }
       );
+    }
+    if (
+      newAddress &&
+      (newAddress.province ||
+        newAddress.district ||
+        newAddress.subdistrict ||
+        newAddress.postcode) &&
+      !structured
+    ) {
+      return NextResponse.json(
+        { error: "กรุณาเลือกจังหวัด / อำเภอ / ตำบล / รหัสไปรษณีย์ให้ครบ" },
+        { status: 400 }
+      );
+    }
+    if (
+      structured &&
+      !validateThaiAddress(
+        newAddress.province,
+        newAddress.district,
+        newAddress.subdistrict,
+        newAddress.postcode
+      )
+    ) {
+      return NextResponse.json(
+        { error: "ที่อยู่ไม่ถูกต้อง กรุณาเลือกใหม่" },
+        { status: 400 }
+      );
+    }
+
+    // ข้อความที่อยู่เต็ม (เก็บไว้แสดงผลย้อนหลัง)
+    function composeAddress(): string {
+      if (!newAddress) return "";
+      if (!structured) return newAddress.line;
+      const isBkk = newAddress.province === "กรุงเทพมหานคร";
+      return [
+        newAddress.line,
+        `${isBkk ? "แขวง" : "ต."}${newAddress.subdistrict}`,
+        `${isBkk ? "เขต" : "อ."}${newAddress.district}`,
+        `${isBkk ? "" : "จ."}${newAddress.province}`,
+        newAddress.postcode,
+      ]
+        .filter(Boolean)
+        .join(" ");
     }
 
     const result = await prisma.$transaction(async (tx) => {
@@ -163,7 +228,12 @@ export async function POST(request: Request) {
       if (newAddress) {
         const created = await tx.tb_address.create({
           data: {
-            address_detail: newAddress.detail,
+            address_detail: composeAddress(),
+            address_line: newAddress.line,
+            subdistrict: newAddress.subdistrict || null,
+            district: newAddress.district || null,
+            province: newAddress.province || null,
+            postcode: newAddress.postcode || null,
             receiver_phone: newAddress.phone,
             cus_id: user.cus_id,
           },
@@ -177,12 +247,18 @@ export async function POST(request: Request) {
         0
       );
 
+      // 6) รหัสคำสั่งซื้อ + กำหนดเวลาชำระเงิน
+      const now = new Date();
+      const orderCode = await nextOrderCode(tx, now);
+
       const order = await tx.tb_order.create({
         data: {
+          order_code: orderCode,
           total_price: total,
           order_status: ORDER_STATUS.WAIT_PAYMENT,
           cus_id: user.cus_id,
-          order_date: new Date(),
+          order_date: now,
+          payment_due: paymentDueAt(now),
           address_id: useAddressId,
           tb_order_detail: {
             create: detail.map((d) => ({
@@ -197,7 +273,16 @@ export async function POST(request: Request) {
       return order;
     });
 
-    return NextResponse.json({ ok: true, order_id: result.order_id }, { status: 201 });
+    return NextResponse.json(
+      {
+        ok: true,
+        order_id: result.order_id,
+        order_code: result.order_code,
+        payment_due: result.payment_due,
+        payment_window_hours: PAYMENT_WINDOW_HOURS,
+      },
+      { status: 201 }
+    );
   } catch (e) {
     if (e instanceof Error) {
       if (e.message === "ADDRESS_NOT_FOUND") {

@@ -33,7 +33,12 @@ CREATE TABLE `tb_address` (
   `address_id` int(11) NOT NULL,
   `address_detail` text NOT NULL,
   `receiver_phone` varchar(20) NOT NULL,
-  `cus_id` int(11) NOT NULL
+  `cus_id` int(11) NOT NULL,
+  `address_line` text DEFAULT NULL,
+  `subdistrict` varchar(100) DEFAULT NULL,
+  `district` varchar(100) DEFAULT NULL,
+  `province` varchar(100) DEFAULT NULL,
+  `postcode` varchar(10) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -137,11 +142,14 @@ CREATE TABLE `tb_have_discount` (
 
 CREATE TABLE `tb_order` (
   `order_id` int(11) NOT NULL,
+  `order_code` varchar(30) DEFAULT NULL,
   `total_price` decimal(10,2) NOT NULL,
   `order_status` varchar(50) NOT NULL,
   `cus_id` int(11) NOT NULL,
   `order_date` date NOT NULL,
-  `address_id` int(11) NOT NULL
+  `payment_due` datetime DEFAULT NULL,
+  `address_id` int(11) NOT NULL,
+  UNIQUE KEY `order_code` (`order_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------

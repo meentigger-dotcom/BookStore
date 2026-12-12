@@ -53,6 +53,34 @@ export default function AdminBooksList() {
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
   const [msgType, setMsgType] = useState<"ok" | "err">("ok");
+  const [uploading, setUploading] = useState(false);
+
+  async function uploadImage(file: File) {
+    setMsg("");
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("image", file);
+      const res = await fetch("/api/admin/upload/book-image", {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsgType("err");
+        setMsg(data.error ?? "อัปโหลดรูปไม่สำเร็จ");
+        return;
+      }
+      setForm((s) => ({ ...s, image: data.image }));
+      setMsgType("ok");
+      setMsg("อัปโหลดรูปปกแล้ว");
+    } catch {
+      setMsgType("err");
+      setMsg("เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ");
+    } finally {
+      setUploading(false);
+    }
+  }
 
   const load = useCallback(async () => {
     try {
@@ -266,10 +294,30 @@ export default function AdminBooksList() {
               </select>
             </label>
             <label>
-              URL รูปปก
-              <input {...bind("image")} placeholder="/images/xxx.jpg" />
+              รูปปกหนังสือ (อัปโหลด)
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void uploadImage(f);
+                }}
+              />
             </label>
           </div>
+
+          {uploading && <p className="hint">กำลังอัปโหลดรูป...</p>}
+          {form.image && (
+            <div className="notice" style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={form.image}
+                alt="ตัวอย่างรูปปก"
+                style={{ height: 96, border: "1px solid var(--line)" }}
+              />
+              <span className="muted">รูปที่จะใช้: {form.image}</span>
+            </div>
+          )}
           <label>
             คำอธิบาย
             <textarea rows={3} {...bind("description")} />

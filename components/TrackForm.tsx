@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 
 type TrackResult = {
   order_id: number;
+  order_code: string | null;
   order_status: string;
   order_date: string;
+  payment_due: string | null;
   total_price: string | number;
   tb_delivery: Array<{
     shipping_company: string;
@@ -34,14 +36,14 @@ export default function TrackForm() {
     e.preventDefault();
     setError("");
     setResult(null);
-    const id = Number(orderId);
-    if (!Number.isInteger(id) || id <= 0) {
-      setError("กรุณากรอกเลขที่คำสั่งซื้อ");
+    const code = orderId.trim();
+    if (!code) {
+      setError("กรุณากรอกรหัสหรือเลขที่คำสั่งซื้อ");
       return;
     }
     setLoading(true);
     try {
-      const res = await fetch(`/api/track?order_id=${id}`);
+      const res = await fetch(`/api/track?code=${encodeURIComponent(code)}`);
       const data = await res.json();
       if (res.status === 401) {
         router.replace("/login?next=/track");
@@ -65,11 +67,11 @@ export default function TrackForm() {
     <>
       <form onSubmit={search} className="search" style={{ maxWidth: 460, height: 44 }}>
         <input
-          type="number"
+          type="text"
           required
           value={orderId}
           onChange={(e) => setOrderId(e.target.value)}
-          placeholder="กรอกเลขที่คำสั่งซื้อ เช่น 15"
+          placeholder="เช่น CSB-20261212-0001"
         />
         <button type="submit" disabled={loading}>
           {loading ? "กำลังค้นหา..." : "ตรวจสอบ"}
@@ -81,7 +83,7 @@ export default function TrackForm() {
       {result && (
         <div className="panel" style={{ marginTop: 18 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
-            <b>คำสั่งซื้อ #{result.order_id}</b>
+            <b>คำสั่งซื้อ {result.order_code ?? `#${result.order_id}`}</b>
             <span className={statusClass(result.order_status)}>
               {result.order_status}
             </span>

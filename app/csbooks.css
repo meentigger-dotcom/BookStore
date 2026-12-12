@@ -866,6 +866,23 @@ textarea {
   padding: 18px;
 }
 
+/* อ่านง่ายขึ้นในหน้าสมัคร/เข้าสู่ระบบ */
+.auth .panel {
+  font-size: 14px;
+}
+.auth .panel label {
+  font-size: 13px;
+}
+.auth .panel input,
+.auth .panel select,
+.auth .panel textarea {
+  font-size: 13px;
+  padding: 12px;
+}
+.auth .panel .btn {
+  font-size: 14px;
+}
+
 /* ---------- footer ---------- */
 footer.site-foot {
   background: #302c2e;
@@ -1016,12 +1033,12 @@ footer.site-foot {
 }
 
 .stats span {
-  font-size: 12px;
+  font-size: 13px;
   color: #888;
 }
 
 .stats b {
-  font-size: 28px;
+  font-size: 30px;
   color: var(--red);
 }
 
@@ -1096,7 +1113,7 @@ footer.site-foot {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 12px;
   min-width: 650px;
 }
 

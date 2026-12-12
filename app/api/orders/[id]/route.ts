@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
+import { expireOverdueOrders } from "@/lib/orders";
 
 /**
  * GET /api/orders/[id] — ดูรายละเอียดคำสั่งซื้อ 1 รายการ
@@ -22,6 +23,7 @@ export async function GET(
     }
 
     const isAdmin = user.member_type === "แอดมิน";
+    await expireOverdueOrders(isAdmin ? undefined : user.cus_id);
     const order = await prisma.tb_order.findFirst({
       where: {
         order_id: orderId,

@@ -31,11 +31,29 @@ export async function POST(request: Request) {
       );
     }
 
-    // ② เช็คว่าอีเมลซ้ำไหม
+    const phoneDigits = phone.replace(/[^0-9]/g, "");
+    if (!/^0\d{8,9}$/.test(phoneDigits)) {
+      return NextResponse.json(
+        { error: "เบอร์โทรศัพท์ไม่ถูกต้อง (เช่น 0812345678)" },
+        { status: 400 }
+      );
+    }
+
+    // ② เช็คว่าอีเมล/เบอร์โทรซ้ำไหม
     const exist = await prisma.tb_customer.findFirst({ where: { email } });
     if (exist) {
       return NextResponse.json(
         { error: "อีเมลนี้สมัครสมาชิกแล้ว" },
+        { status: 409 }
+      );
+    }
+    const phoneExist = await prisma.tb_customer.findFirst({
+      where: { OR: [{ phone: phoneDigits }, { phone }] },
+      select: { cus_id: true },
+    });
+    if (phoneExist) {
+      return NextResponse.json(
+        { error: "เบอร์โทรศัพท์นี้ถูกใช้สมัครสมาชิกแล้ว" },
         { status: 409 }
       );
     }
@@ -47,7 +65,7 @@ export async function POST(request: Request) {
         member_type: "สมาชิก",
         email,
         passw: await bcrypt.hash(passw, 10),
-        phone,
+        phone: phoneDigits,
         register_date: new Date(),
         member_status: "ใช้งาน",
       },

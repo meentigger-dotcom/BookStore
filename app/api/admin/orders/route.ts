@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSessionAdmin } from "@/lib/auth";
+import { expireOverdueOrders } from "@/lib/orders";
 
 /** GET /api/admin/orders — คำสั่งซื้อทั้งหมด (แอดมินเท่านั้น) */
 export async function GET() {
@@ -9,6 +10,8 @@ export async function GET() {
     if (!admin) {
       return NextResponse.json({ error: "ไม่มีสิทธิ์เข้าถึง" }, { status: 403 });
     }
+
+    await expireOverdueOrders();
 
     const orders = await prisma.tb_order.findMany({
       orderBy: { order_id: "desc" },

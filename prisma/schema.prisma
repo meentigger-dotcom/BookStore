@@ -12,6 +12,11 @@ model tb_address {
   address_detail String      @db.Text
   receiver_phone String      @db.VarChar(20)
   cus_id         Int
+  address_line   String?     @db.Text
+  subdistrict    String?     @db.VarChar(100)
+  district       String?     @db.VarChar(100)
+  province       String?     @db.VarChar(100)
+  postcode       String?     @db.VarChar(10)
   tb_customer    tb_customer @relation(fields: [cus_id], references: [cus_id], onUpdate: Restrict, map: "tb_address_ibfk_1")
   tb_order       tb_order[]
 
@@ -99,10 +104,12 @@ model tb_have_discount {
 
 model tb_order {
   order_id        Int               @id @default(autoincrement())
+  order_code      String?           @unique @db.VarChar(30)
   total_price     Decimal           @db.Decimal(10, 2)
   order_status    String            @db.VarChar(50)
   cus_id          Int
   order_date      DateTime          @db.Date
+  payment_due     DateTime?         @db.DateTime(0)
   address_id      Int
   tb_delivery     tb_delivery[]
   tb_customer     tb_customer       @relation(fields: [cus_id], references: [cus_id], onUpdate: Restrict, map: "tb_order_ibfk_1")

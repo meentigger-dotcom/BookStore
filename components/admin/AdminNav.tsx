@@ -9,6 +9,7 @@ const links = [
   { href: "/admin/payments", label: "สลิปรอตรวจสอบ" },
   { href: "/admin/messages", label: "ข้อความติดต่อ" },
   { href: "/admin/books", label: "จัดการหนังสือ" },
+  { href: "/admin/categories", label: "จัดการหมวดหมู่" },
 ];
 
 export default function AdminNav() {

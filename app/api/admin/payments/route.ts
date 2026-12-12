@@ -16,6 +16,7 @@ export async function GET() {
         tb_order: {
           select: {
             order_id: true,
+            order_code: true,
             order_status: true,
             total_price: true,
             order_date: true,

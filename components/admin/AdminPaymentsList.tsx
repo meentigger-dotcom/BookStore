@@ -15,6 +15,7 @@ type Payment = {
   verified_by: string | null;
   tb_order: {
     order_id: number;
+    order_code: string | null;
     order_status: string;
     total_price: string | number;
     tb_customer: { cus_name: string; email: string };
@@ -106,7 +107,7 @@ export default function AdminPaymentsList() {
                 <div className="section-head" style={{ marginBottom: 8 }}>
                   <div>
                     <Link className="text-link" href={`/admin/orders/${p.tb_order.order_id}`}>
-                      คำสั่งซื้อ #{p.tb_order.order_id}
+                      คำสั่งซื้อ {p.tb_order.order_code ?? `#${p.tb_order.order_id}`}
                     </Link>
                     <p className="muted">
                       {p.tb_order.tb_customer.cus_name} ({p.tb_order.tb_customer.email})

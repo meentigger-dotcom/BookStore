@@ -7,6 +7,7 @@ import { coverFor } from "@/lib/covers";
 
 type Order = {
   order_id: number;
+  order_code: string | null;
   total_price: string | number;
   order_status: string;
   order_date: string;
@@ -151,7 +152,7 @@ export default function AdminOrderDetail({ orderId }: { orderId: number }) {
   return (
     <div>
       <small className="eyebrow">ORDER DETAIL</small>
-      <h1>คำสั่งซื้อ #{order.order_id}</h1>
+      <h1>{order.order_code ?? `คำสั่งซื้อ #${order.order_id}`}</h1>
 
       <div className="admin-heading" style={{ marginTop: -12 }}>
         <p className="muted">

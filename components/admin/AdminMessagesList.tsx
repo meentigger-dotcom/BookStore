@@ -65,7 +65,7 @@ export default function AdminMessagesList() {
         return;
       }
       setMsgType("ok");
-      setMsg(`บันทึกคำตอบข้อความ #${c.contact_id} แล้ว (เห็นเฉพาะแอดมิน)`);
+      setMsg("บันทึกคำตอบแล้ว (เห็นเฉพาะแอดมิน)");
       setComposing(null);
       await load();
     } catch {
@@ -127,9 +127,7 @@ export default function AdminMessagesList() {
                 }}
               >
                 <span>
-                  <b>
-                    #{c.contact_id} · {c.subject}
-                  </b>
+                  <b>{c.subject}</b>
                   <span className="muted" style={{ display: "block", marginTop: 3 }}>
                     {c.sender_name} · {c.sender_email}
                     {c.tb_customer ? " · สมาชิก" : " · ผู้เยี่ยมชม"}

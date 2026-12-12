@@ -15,7 +15,8 @@
     "next": "16.4.6",
     "prisma": "^6.19.3",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "thai-address-database": "^0.0.33"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

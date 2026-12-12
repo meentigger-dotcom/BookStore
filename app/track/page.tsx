@@ -24,7 +24,8 @@ export default function TrackPage() {
         <small className="eyebrow">ORDER TRACKING</small>
         <h1 style={{ fontSize: 30, margin: "8px 0" }}>ตรวจสอบสถานะพัสดุ</h1>
         <p className="muted">
-          กรอกเลขที่คำสั่งซื้อเพื่อดูสถานะการจัดส่งและเลขพัสดุ
+          กรอกรหัสคำสั่งซื้อ (เช่น CSB-20261212-0001) หรือเลขที่คำสั่งซื้อ
+          เพื่อดูสถานะการจัดส่งและเลขพัสดุ
         </p>
       </div>
 

@@ -65,27 +65,29 @@
 ### POST `/api/orders` — สร้างคำสั่งซื้อ
 ```json
 {
-  "items": [ { "book_id": 1, "quantity": 2 }, { "book_id": 5, "quantity": 1 } ],
-  "address_id": 3
+  "items": [ { "book_id": 1, "quantity": 2 } ],
+  "new_address": {
+    "line": "99/1 ซอยสุขุมวิท 10",
+    "subdistrict": "คลองเตย",
+    "district": "คลองเตย",
+    "province": "กรุงเทพมหานคร",
+    "postcode": "10110",
+    "phone": "0812345678"
+  }
 }
 ```
-หรือกรอกที่อยู่ใหม่ (แทน address_id):
-```json
-{
-  "items": [ { "book_id": 1, "quantity": 1 } ],
-  "new_address": { "detail": "123 ถ.สุขุมวิท กทม. 10110", "phone": "0812345678" }
-}
-```
+> ใช้ `address_id` แทน `new_address` ได้ถ้าเลือกที่อยู่เดิม
+> ที่อยู่ใหม่จะถูก INSERT ใหม่ทุกครั้ง (ไม่แก้ของเดิม)
+
 | ผลลัพธ์ | ความหมาย |
 |---|---|
-| `201` `{ ok: true, order_id }` | สั่งสำเร็จ → ไปหน้า `/orders/{order_id}` |
-| `400` | ตะกร้าว่าง / ไม่เลือกที่อยู่ / ที่อยู่ไม่ใช่ของคุณ |
-| `409` `{ error: "สินค้า ... ไม่พอ" }` | สต็อกไม่พอ (ระบบไม่หักสต็อก) |
+| `201` `{ ok, order_id, order_code, payment_due }` | สั่งสำเร็จ ได้รหัส `CSB-YYYYMMDD-XXXX` และเวลาหมดอายุชำระ 24 ชม. |
+| `400` | ตะกร้าว่าง / ที่อยู่ไม่ครบหรือไม่ถูกต้อง |
+| `409` `{ error: "สินค้า ... ไม่พอ" }` | สต็อกไม่พอ |
 | `401` | ยังไม่ login |
 
-> **ตรงตามโจทย์:** ระบบคำนวณยอดจาก DB เองทั้งหมด (ไม่รับราคาจาก client),
-> หักสต็อกด้วย transaction + เช็ค `stock_quantity >= จำนวน` แบบ atomic
-> และ **ที่อยู่ใหม่ = INSERT ใหม่ทุกครั้ง ไม่ UPDATE ของเดิม**
+> **ตรงตามโจทย์:** ระบบคำนวณยอดจาก DB เองทั้งหมด, หักสต็อกด้วย transaction,
+> **ที่อยู่ใหม่ = INSERT ใหม่ทุกครั้ง**, และ **ยกเลิกอัตโนมัติ + คืนสต็อกเมื่อเลยกำหนดชำระ**
 
 ---
 
@@ -103,13 +105,19 @@
 - `201` `{ ok: true, slip_image: "/uploads/slips/xxx.jpg", message }`
 - ผล: สร้าง `tb_payment` (สถานะ "รอตรวจสอบ") + คำสั่งซื้อเปลี่ยนเป็น **รอตรวจสอบ**
 
-### GET `/api/track?order_id=12` — เช็คสถานะพัสดุ (เจ้าของ/แอดมิน)
+### GET `/api/track?code=CSB-20261212-0001` — เช็คสถานะพัสดุ (เจ้าของ/แอดมิน)
 ```json
-{ "order": { "order_id": 12, "order_status": "กำลังจัดส่ง",
+{ "order": { "order_id": 12, "order_code": "CSB-20261212-0001", "order_status": "กำลังจัดส่ง",
     "tb_delivery": [{ "shipping_company": "ไปรษณีย์ไทย",
                        "tracking_number": "EE123456789TH",
                        "parcel_status": "อยู่ระหว่างทาง" }] } }
 ```
+> รับ `order_id` เป็นตัวเลขก็ได้
+
+### GET `/api/address` — ข้อมูลที่อยู่ไทยสำหรับ dropdown
+- `/api/address` → `{ provinces: [...] }`
+- `/api/address?province=เชียงใหม่` → `{ districts: [...] }`
+- `/api/address?province=เชียงใหม่&district=เมืองเชียงใหม่` → `{ subdistricts: [{ name, postcode }] }`
 
 ---
 
@@ -151,6 +159,8 @@
 | `PATCH` | `/api/admin/orders/[id]` | เปลี่ยนสถานะ + ใส่เลขพัสดุ |
 | `GET` | `/api/admin/payments` | สลิปทั้งหมด (เรียงล่าสุด) |
 | `PATCH` | `/api/admin/payments/[id]` | `{"action":"approve"}` หรือ `{"action":"reject"}` |
+| `GET/POST` | `/api/admin/categories` | ดู/เพิ่มหมวดหมู่หนังสือ |
+| `POST` | `/api/admin/upload/book-image` | อัปโหลดรูปปก (multipart field `image`) |
 
 ### ตัวอย่าง: เปลี่ยนสถานะ + สถานะพัสดุ
 `PATCH /api/admin/orders/12`

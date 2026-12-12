@@ -5,6 +5,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { fmt } from "@/lib/book";
 import { coverFor } from "@/lib/covers";
+import PaymentCountdown from "@/components/PaymentCountdown";
 
 type Detail = {
   quantity: number;
@@ -19,9 +20,11 @@ type Detail = {
 
 type Order = {
   order_id: number;
+  order_code: string | null;
   total_price: string | number;
   order_status: string;
   order_date: string;
+  payment_due: string | null;
   tb_customer: { cus_name: string; email: string; phone: string };
   tb_address: { address_detail: string; receiver_phone: string };
   tb_order_detail: Detail[];
@@ -169,19 +172,27 @@ export default function OrderDetailPage() {
         <span> / </span>
         <Link href="/orders">คำสั่งซื้อของฉัน</Link>
         <span> / </span>
-        <span>#{order.order_id}</span>
+        <span>#{order.order_code ?? order.order_id}</span>
       </nav>
 
       <div className="section-head" style={{ marginTop: 14 }}>
         <div>
-          <small className="eyebrow">ORDER #{order.order_id}</small>
-          <h1 style={{ fontSize: 30, margin: "8px 0" }}>คำสั่งซื้อ #{order.order_id}</h1>
+          <small className="eyebrow">ORDER</small>
+          <h1 style={{ fontSize: 30, margin: "8px 0" }}>
+            {order.order_code ?? `#${order.order_id}`}
+          </h1>
           <p className="muted">
             สั่งเมื่อ {new Date(order.order_date).toLocaleString("th-TH")}
           </p>
         </div>
         <span className={statusClass(order.order_status)}>{order.order_status}</span>
       </div>
+
+      <PaymentCountdown
+        due={order.payment_due}
+        status={order.order_status}
+        onExpire={load}
+      />
 
       {msg && (
         <p className={`notice ${msgType === "ok" ? "ok" : "error"}`}>

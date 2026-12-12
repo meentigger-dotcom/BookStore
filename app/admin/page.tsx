@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getSessionAdmin } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { fmt } from "@/lib/book";
+import { expireOverdueOrders } from "@/lib/orders";
 
 export const metadata = { title: "ภาพรวม | CSbooks Admin" };
 
@@ -16,6 +17,8 @@ function statusBadge(s: string) {
 export default async function AdminDashboardPage() {
   const admin = await getSessionAdmin();
   if (!admin) redirect("/login?next=/admin");
+
+  await expireOverdueOrders();
 
   const [
     totalBooks,
@@ -118,6 +121,9 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/books" className="btn outline small">
           จัดการหนังสือ
         </Link>
+        <Link href="/admin/categories" className="btn outline small">
+          จัดการหมวดหมู่
+        </Link>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 15 }}>
@@ -199,7 +205,7 @@ export default async function AdminDashboardPage() {
                 <tr key={o.order_id}>
                   <td>
                     <Link href={`/admin/orders/${o.order_id}`} style={{ color: "var(--red)" }}>
-                      {o.order_id}
+                      {o.order_code ?? o.order_id}
                     </Link>
                   </td>
                   <td>{o.tb_customer.cus_name}</td>
