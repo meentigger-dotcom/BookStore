@@ -98,7 +98,7 @@ export default function CartPage() {
       <div className="section-head" style={{ marginTop: 14 }}>
         <div>
           <small className="eyebrow">YOUR CART</small>
-          <h1 style={{ fontSize: 30, margin: "8px 0" }}>ตะกร้าสินค้า</h1>
+          <h1 style={{ fontSize: 36, margin: "8px 0" }}>ตะกร้าสินค้า</h1>
         </div>
         {items.length > 0 && (
           <button
@@ -176,7 +176,7 @@ export default function CartPage() {
                         </button>
                         {(item.stock_quantity ?? 0) <= 5 &&
                           (item.stock_quantity ?? 0) > 0 && (
-                            <small style={{ color: "#8a6118", fontSize: 10 }}>
+                            <small style={{ color: "#8a6118", fontSize: 16 }}>
                               เหลือ {item.stock_quantity} เล่ม
                             </small>
                           )}

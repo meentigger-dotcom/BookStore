@@ -68,7 +68,7 @@ export default async function BookDetailPage({
           <div>
             <span className="detail-price">฿{fmt(price)}</span>
             {percent > 0 && (
-              <span className="old-price" style={{ marginLeft: 10, fontSize: 13 }}>
+              <span className="old-price" style={{ marginLeft: 10, fontSize: 16 }}>
                 ฿{fmt(original)}
               </span>
             )}

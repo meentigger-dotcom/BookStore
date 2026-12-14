@@ -37,7 +37,7 @@ export default function PaymentGuidePage() {
 
       <div style={{ marginTop: 16 }}>
         <small className="eyebrow">PAYMENT GUIDE</small>
-        <h1 style={{ fontSize: 30, margin: "8px 0" }}>วิธีชำระเงิน</h1>
+        <h1 style={{ fontSize: 36, margin: "8px 0" }}>วิธีชำระเงิน</h1>
         <p className="muted">
           ขั้นตอนการชำระเงินของร้าน CSbooks — ทำตาม 5 ขั้นตอนนี้
         </p>
@@ -72,7 +72,7 @@ export default function PaymentGuidePage() {
           </div>
 
           <div className="panel" style={{ marginTop: 18 }}>
-            <h2 style={{ fontSize: 18 }}>🧾 แจ้งชำระเงิน</h2>
+            <h2 style={{ fontSize: 20 }}>🧾 แจ้งชำระเงิน</h2>
             <p className="hint">
               ข้อมูลถูกบันทึกในตาราง tb_payment จริง — ส่งแล้วแอดมินเห็นสลิปทันที
             </p>

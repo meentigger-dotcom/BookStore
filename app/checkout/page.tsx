@@ -214,7 +214,7 @@ export default function CheckoutPage() {
   if (typedItems.length === 0) {
     return (
       <div className="wrap page-section">
-        <h1 style={{ fontSize: 30 }}>ยืนยันคำสั่งซื้อ</h1>
+        <h1 style={{ fontSize: 36 }}>ยืนยันคำสั่งซื้อ</h1>
         <div className="empty">
           <p style={{ fontSize: 34 }}>🛒</p>
           <p style={{ marginTop: 8 }}>ตะกร้าว่าง — ยังไม่มีสินค้า</p>
@@ -236,13 +236,13 @@ export default function CheckoutPage() {
         <span>ยืนยันคำสั่งซื้อ</span>
       </nav>
 
-      <h1 style={{ fontSize: 30, margin: "14px 0 0" }}>ยืนยันคำสั่งซื้อ</h1>
+      <h1 style={{ fontSize: 36, margin: "14px 0 0" }}>ยืนยันคำสั่งซื้อ</h1>
 
       <div className="cart-layout">
         <div>
           {/* ที่อยู่ */}
           <section className="panel">
-            <h2 style={{ fontSize: 18 }}>ที่อยู่สำหรับจัดส่ง</h2>
+            <h2 style={{ fontSize: 20 }}>ที่อยู่สำหรับจัดส่ง</h2>
             <p className="hint" style={{ marginTop: 4 }}>
               * ที่อยู่ใหม่จะถูกบันทึกเป็นรายการใหม่ทุกครั้งที่สั่งซื้อ
               รายการเดิมจะไม่ถูกแก้ไข (เก็บที่อยู่ ณ วันสั่งซื้อ)
@@ -286,7 +286,7 @@ export default function CheckoutPage() {
                       style={{ width: "auto", marginTop: 3 }}
                     />
                     <span>
-                      <span style={{ fontSize: 12 }}>{a.address_detail}</span>
+                      <span style={{ fontSize: 15 }}>{a.address_detail}</span>
                       <small className="muted" style={{ display: "block", marginTop: 4 }}>
                         โทร {a.receiver_phone}
                       </small>
@@ -421,17 +421,17 @@ export default function CheckoutPage() {
 
           {/* สินค้า */}
           <section className="panel" style={{ marginTop: 15 }}>
-            <h2 style={{ fontSize: 18 }}>รายการสินค้า ({totalQty} ชิ้น)</h2>
+            <h2 style={{ fontSize: 20 }}>รายการสินค้า ({totalQty} ชิ้น)</h2>
             <div style={{ marginTop: 8 }}>
               {typedItems.map((i) => (
                 <div key={i.book_id} className="order-line">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={i.image || coverFor(i.book_id)} alt="" />
                   <div style={{ flex: 1 }}>
-                    <b style={{ fontSize: 12 }}>{i.book_name}</b>
+                    <b style={{ fontSize: 15 }}>{i.book_name}</b>
                     <p className="muted">x {i.quantity}</p>
                   </div>
-                  <b className="price" style={{ fontSize: 13 }}>
+                  <b className="price" style={{ fontSize: 16 }}>
                     ฿{fmt(i.price * i.quantity)}
                   </b>
                 </div>

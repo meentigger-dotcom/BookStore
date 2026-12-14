@@ -43,13 +43,13 @@ export default async function AccountPage() {
 
       <div style={{ marginTop: 16 }}>
         <small className="eyebrow">MY ACCOUNT</small>
-        <h1 style={{ fontSize: 30, margin: "8px 0" }}>บัญชีของฉัน</h1>
+        <h1 style={{ fontSize: 36, margin: "8px 0" }}>บัญชีของฉัน</h1>
       </div>
 
       {cus ? (
         <div className="cart-layout">
           <div className="panel">
-            <h2 style={{ fontSize: 18 }}>ข้อมูลผู้ใช้</h2>
+            <h2 style={{ fontSize: 20 }}>ข้อมูลผู้ใช้</h2>
             <div style={{ marginTop: 6 }}>
               {rows.map((r) => (
                 <div
@@ -60,7 +60,7 @@ export default async function AccountPage() {
                     gap: 12,
                     padding: "10px 0",
                     borderBottom: "1px solid var(--line)",
-                    fontSize: 12,
+                    fontSize: 15,
                   }}
                 >
                   <span style={{ color: "#999" }}>{r.label}</span>

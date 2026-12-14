@@ -165,16 +165,16 @@ export default function AdminOrderDetail({ orderId }: { orderId: number }) {
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 15 }}>
         <section className="panel">
-          <h2 style={{ fontSize: 18 }}>ลูกค้า</h2>
-          <p style={{ fontSize: 12, marginTop: 8 }}>
+          <h2 style={{ fontSize: 20 }}>ลูกค้า</h2>
+          <p style={{ fontSize: 15, marginTop: 8 }}>
             <b>{order.tb_customer.cus_name}</b>
             <br />
             {order.tb_customer.email}
             <br />
             โทร {order.tb_customer.phone}
           </p>
-          <h2 style={{ fontSize: 18, marginTop: 16 }}>ที่อยู่จัดส่ง</h2>
-          <p style={{ fontSize: 12, marginTop: 8, lineHeight: 1.8 }}>
+          <h2 style={{ fontSize: 20, marginTop: 16 }}>ที่อยู่จัดส่ง</h2>
+          <p style={{ fontSize: 15, marginTop: 8, lineHeight: 1.8 }}>
             {order.tb_address.address_detail}
           </p>
           <p className="muted" style={{ marginTop: 4 }}>
@@ -183,7 +183,7 @@ export default function AdminOrderDetail({ orderId }: { orderId: number }) {
         </section>
 
         <section className="panel">
-          <h2 style={{ fontSize: 18 }}>จัดการสถานะ & การจัดส่ง</h2>
+          <h2 style={{ fontSize: 20 }}>จัดการสถานะ & การจัดส่ง</h2>
 
           <label>
             สถานะคำสั่งซื้อ
@@ -230,19 +230,19 @@ export default function AdminOrderDetail({ orderId }: { orderId: number }) {
       </div>
 
       <section className="panel" style={{ marginTop: 15 }}>
-        <h2 style={{ fontSize: 18 }}>รายการสินค้า</h2>
+        <h2 style={{ fontSize: 20 }}>รายการสินค้า</h2>
         <div style={{ marginTop: 8 }}>
           {order.tb_order_detail.map((d) => (
             <div key={d.tb_book.book_id} className="order-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={d.tb_book.image || coverFor(d.tb_book.book_id)} alt="" />
               <div style={{ flex: 1 }}>
-                <b style={{ fontSize: 12 }}>{d.tb_book.book_name}</b>
+                <b style={{ fontSize: 15 }}>{d.tb_book.book_name}</b>
                 <p className="muted">
                   {d.tb_book.author} · x{d.quantity}
                 </p>
               </div>
-              <b style={{ fontSize: 12 }}>฿{fmt(Number(d.total_item_price))}</b>
+              <b style={{ fontSize: 15 }}>฿{fmt(Number(d.total_item_price))}</b>
             </div>
           ))}
         </div>
@@ -253,7 +253,7 @@ export default function AdminOrderDetail({ orderId }: { orderId: number }) {
       </section>
 
       <section className="panel" style={{ marginTop: 15 }}>
-        <h2 style={{ fontSize: 18 }}>สลิปการชำระเงิน</h2>
+        <h2 style={{ fontSize: 20 }}>สลิปการชำระเงิน</h2>
         {order.tb_payment.length === 0 ? (
           <p className="muted" style={{ marginTop: 8 }}>
             ยังไม่มีสลิป

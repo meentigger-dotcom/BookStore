@@ -45,7 +45,7 @@ export default async function PromotionsPage() {
 
       <div style={{ marginTop: 20 }}>
         <small className="eyebrow">SPECIAL PROMOTION</small>
-        <h1 style={{ fontSize: 30, margin: "8px 0" }}>โปรโมชั่น</h1>
+        <h1 style={{ fontSize: 36, margin: "8px 0" }}>โปรโมชั่น</h1>
         <p className="muted">
           รวมหนังสือลดราคาจากทุกหมวดหมู่ จำนวน {totalBooks} รายการ —
           ส่วนลดจะถูกนำไปคิดอัตโนมัติในขั้นตอนสั่งซื้อ
@@ -84,7 +84,7 @@ export default async function PromotionsPage() {
         ))
       ) : (
         <div className="empty" style={{ marginTop: 30 }}>
-          <p style={{ fontSize: 30 }}>🏷️</p>
+          <p style={{ fontSize: 36 }}>🏷️</p>
           <p style={{ marginTop: 8 }}>ยังไม่มีโปรโมชั่นที่กำลังใช้งาน</p>
           <p style={{ marginTop: 4 }}>กลับมาดูใหม่เร็ว ๆ นี้ หรือดูหนังสือทั้งหมดแทนได้</p>
           <Link className="btn small" href="/books" style={{ marginTop: 15 }}>

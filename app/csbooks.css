@@ -1514,8 +1514,7 @@ td img {
   }
   .logo {
     font-size: 18px;
-  }
-  .logo small {
+  }  .logo small {
     display: none;
   }
   .authhead .logo img {
@@ -1651,4 +1650,186 @@ td img {
     padding: 9px 12px;
     font-size: 11px;
   }
+}
+
+/* ============================================================
+   Projector readability — ขยายตัวอักษรทั้งเว็บให้อ่านชัดบนจอใหญ่
+   ============================================================ */
+body {
+  font-size: 17px;
+}
+
+.top { font-size: 13px; }
+.search input { font-size: 15px; }
+.actions { font-size: 15px; }
+.main-nav a { font-size: 15px; }
+.eyebrow { font-size: 13px; }
+.logo { font-size: 26px; }
+.logo small { font-size: 10px; }
+
+.hero h1 { font-size: 46px; }
+.hero p { font-size: 17px; }
+.btn { font-size: 16px; padding: 14px 26px; }
+.btn.small { font-size: 14px; padding: 10px 16px; }
+
+.slide-content span { font-size: 13px; }
+.slide-content h2 { font-size: 30px; }
+.slide-content p { font-size: 14px; }
+.slide-content a { font-size: 14px; padding: 10px 20px; }
+
+.benefits span { font-size: 15px; }
+.benefits small { font-size: 13px; }
+
+.section h2,
+.page-section h1 { font-size: 31px; }
+.page-section > h1 { font-size: 36px; }
+.muted { font-size: 15px; }
+.text-link { font-size: 15px; }
+.chips button,
+.chips a { font-size: 15px; padding: 10px 22px; }
+.side-cats h3 { font-size: 16px; }
+.side-cats a { font-size: 15px; padding: 11px 13px; }
+.side-cats .count { font-size: 13px; }
+
+.product-category { font-size: 13px; }
+.product-info h3 { font-size: 16px; min-height: 48px; }
+.product-author { font-size: 13px; }
+.price { font-size: 20px; }
+.old-price { font-size: 13px; }
+.add-cart { font-size: 13px; padding: 9px 11px; }
+.sale-tag { font-size: 13px; }
+.product-info { padding: 15px; }
+
+.detail h1 { font-size: 36px; }
+.detail .detail-author { font-size: 15px; }
+.detail .detail-price { font-size: 32px; }
+.detail .detail-desc { font-size: 16px; }
+.detail .meta-table div { font-size: 15px; }
+
+.summary h2 { font-size: 21px; }
+.summary-line { font-size: 16px; }
+.summary-line.total { font-size: 19px; }
+.panel h2 { font-size: 21px; }
+.panel label { font-size: 15px; }
+.panel input,
+.panel select,
+.panel textarea { font-size: 15px; padding: 12px; }
+.panel p { font-size: 15px; }
+.hint { font-size: 13px; }
+.notice { font-size: 15px; }
+.message { font-size: 15px; }
+.empty { font-size: 16px; }
+
+.cart-row h3 { font-size: 17px; }
+.cart-row p { font-size: 14px; }
+.qty button,
+.remove-btn { font-size: 14px; }
+.button-link { font-size: 15px; height: 46px; }
+
+.badge { font-size: 13px; padding: 5px 10px; }
+.status { font-size: 13px; }
+table { font-size: 15px; }
+th, td { padding: 13px 12px; }
+
+.admin-main h1 { font-size: 32px; }
+.admin-main .panel p { font-size: 15px; }
+.admin-top > div { font-size: 14px; }
+.side-link { font-size: 15px; }
+.stats span { font-size: 15px; }
+.stats b { font-size: 34px; }
+.form-grid label { font-size: 14px; }
+
+.foot p,
+.foot a:not(.logo) { font-size: 14px; }
+.foot h3 { font-size: 16px; }
+.foot small { font-size: 13px; }
+.copyright { font-size: 12px; }
+
+.auth .panel { font-size: 16px; }
+.auth .panel label { font-size: 15px; }
+.auth .panel input,
+.auth .panel select,
+.auth .panel textarea { font-size: 15px; padding: 13px; }
+.auth .panel .btn { font-size: 16px; }
+.authintro p { font-size: 16px; }
+.button-link { font-size: 15px; }
+.center { font-size: 14px; }
+.demo-box { font-size: 13px; }
+.authfoot { font-size: 12px; }
+
+.promo-detail { font-size: 14px; }
+.promo-price { font-size: 20px; }
+.list-card h3 { font-size: 17px; }
+.list-card p { font-size: 14px; }
+
+/* มือถือ: ขยายพออ่านง่ายแต่ไม่ล้นจอ */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .hero h1 { font-size: 34px; }
+  .section h2,
+  .page-section h1 { font-size: 27px; }
+  .page-section > h1 { font-size: 29px; }
+  .main-nav a { font-size: 14px; }
+  .product-info h3 { font-size: 14px; min-height: 42px; }
+  .price { font-size: 17px; }
+  .add-cart { font-size: 12px; }
+  .side-cats a { font-size: 14px; }
+  .admin-main h1 { font-size: 26px; }
+  table { font-size: 13px; }
+}
+
+/* จอใหญ่/โปรเจกเตอร์: ขยายเพิ่มตามความกว้างจอ */
+@media (min-width: 1400px) {
+  body { font-size: 19px; }
+  .main-nav a { font-size: 17px; }
+  .search input { font-size: 17px; }
+  .actions { font-size: 17px; }
+  .top { font-size: 14px; }
+  .hero h1 { font-size: 52px; }
+  .hero p { font-size: 19px; }
+  .section h2,
+  .page-section h1 { font-size: 34px; }
+  .page-section > h1 { font-size: 40px; }
+  .muted { font-size: 16px; }
+  .chips button,
+  .chips a { font-size: 16px; }
+  .side-cats a { font-size: 16px; }
+  .product-info h3 { font-size: 18px; min-height: 52px; }
+  .product-category { font-size: 14px; }
+  .product-author { font-size: 14px; }
+  .price { font-size: 23px; }
+  .old-price { font-size: 14px; }
+  .add-cart { font-size: 14px; }
+  .btn { font-size: 18px; }
+  .btn.small { font-size: 15px; }
+  .panel label { font-size: 16px; }
+  .panel input,
+  .panel select,
+  .panel textarea { font-size: 16px; }
+  .summary-line { font-size: 17px; }
+  .summary-line.total { font-size: 21px; }
+  .summary h2,
+  .panel h2 { font-size: 23px; }
+  .badge { font-size: 14px; }
+  .status { font-size: 14px; }
+  table { font-size: 16px; }
+  .side-link { font-size: 16px; }
+  .stats span { font-size: 16px; }
+  .stats b { font-size: 38px; }
+  .admin-main h1 { font-size: 36px; }
+  .foot p,
+  .foot a:not(.logo) { font-size: 15px; }
+  .foot h3 { font-size: 17px; }
+  .auth .panel label { font-size: 16px; }
+  .auth .panel input { font-size: 16px; }
+}
+
+@media (min-width: 1800px) {
+  body { font-size: 20px; }
+  .hero h1 { font-size: 56px; }
+  .page-section > h1 { font-size: 44px; }
+  .section h2,
+  .page-section h1 { font-size: 36px; }
+  .product-info h3 { font-size: 19px; }
+  .price { font-size: 24px; }
 }

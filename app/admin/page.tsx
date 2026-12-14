@@ -128,7 +128,7 @@ export default async function AdminDashboardPage() {
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 15 }}>
         <section className="panel">
-          <h2 style={{ fontSize: 18 }}>คำสั่งซื้อตามสถานะ</h2>
+          <h2 style={{ fontSize: 20 }}>คำสั่งซื้อตามสถานะ</h2>
           <div style={{ marginTop: 10 }}>
             {statusGroups.length === 0 && <p className="muted">ยังไม่มีคำสั่งซื้อ</p>}
             {statusGroups.map((g) => (
@@ -140,7 +140,7 @@ export default async function AdminDashboardPage() {
                   alignItems: "center",
                   padding: "7px 0",
                   borderBottom: "1px solid var(--line)",
-                  fontSize: 12,
+                  fontSize: 15,
                 }}
               >
                 <span className={statusBadge(g.order_status)}>{g.order_status}</span>
@@ -151,7 +151,7 @@ export default async function AdminDashboardPage() {
         </section>
 
         <section className="panel">
-          <h2 style={{ fontSize: 18 }}>⚠ สินค้าสต็อกต่ำ (≤5 เล่ม)</h2>
+          <h2 style={{ fontSize: 20 }}>⚠ สินค้าสต็อกต่ำ (≤5 เล่ม)</h2>
           <div style={{ marginTop: 10 }}>
             {lowStock.length === 0 && <p className="muted">ไม่มีสินค้าสต็อกต่ำ</p>}
             {lowStock.map((b) => (
@@ -163,7 +163,7 @@ export default async function AdminDashboardPage() {
                   gap: 10,
                   padding: "7px 0",
                   borderBottom: "1px solid var(--line)",
-                  fontSize: 12,
+                  fontSize: 15,
                 }}
               >
                 <Link href={`/admin/books?edit=${b.book_id}`}>{b.book_name}</Link>
@@ -178,7 +178,7 @@ export default async function AdminDashboardPage() {
 
       <section className="panel" style={{ marginTop: 15 }}>
         <div className="section-head">
-          <h2 style={{ fontSize: 18 }}>คำสั่งซื้อล่าสุด</h2>
+          <h2 style={{ fontSize: 20 }}>คำสั่งซื้อล่าสุด</h2>
           <Link className="text-link" href="/admin/orders">
             ดูทั้งหมด →
           </Link>

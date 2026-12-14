@@ -60,7 +60,7 @@ export default function OrdersPage() {
       <div className="section-head" style={{ marginTop: 14 }}>
         <div>
           <small className="eyebrow">MY ORDERS</small>
-          <h1 style={{ fontSize: 30, margin: "8px 0" }}>ประวัติการสั่งซื้อ</h1>
+          <h1 style={{ fontSize: 36, margin: "8px 0" }}>ประวัติการสั่งซื้อ</h1>
         </div>
         <Link className="text-link" href="/track">
           ติดตามพัสดุ →
@@ -92,7 +92,7 @@ export default function OrdersPage() {
                   ? `เลขพัสดุ ${o.tb_delivery[0].tracking_number}`
                   : "ยังไม่มีเลขพัสดุ"}
               </p>
-              <p style={{ marginTop: 6, fontSize: 12, color: "var(--dark)" }}>
+              <p style={{ marginTop: 6, fontSize: 15, color: "var(--dark)" }}>
                 {o.tb_order_detail
                   .slice(0, 3)
                   .map((d) => d.tb_book.book_name)

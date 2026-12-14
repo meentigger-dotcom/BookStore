@@ -21,7 +21,7 @@ export default function ContactPage() {
 
       <div style={{ marginTop: 16 }}>
         <small className="eyebrow">CONTACT US</small>
-        <h1 style={{ fontSize: 30, margin: "8px 0" }}>ติดต่อเรา</h1>
+        <h1 style={{ fontSize: 36, margin: "8px 0" }}>ติดต่อเรา</h1>
         <p className="muted">
           มีข้อสงสัยเกี่ยวกับการสั่งซื้อ การชำระเงิน หรือการจัดส่ง ติดต่อทีมงานได้ตลอดเวลา
         </p>
@@ -30,7 +30,7 @@ export default function ContactPage() {
       <div className="cart-layout">
         <div>
           <div className="panel">
-            <h2 style={{ fontSize: 18 }}>ส่งข้อความถึงเรา</h2>
+            <h2 style={{ fontSize: 20 }}>ส่งข้อความถึงเรา</h2>
             <p className="hint">
               ทุกข้อความถูกบันทึกในฐานข้อมูลและทีมงานเห็นในหลังบ้านทันที —
               ทีมงานจะติดต่อกลับตามช่องทางที่ให้ไว้
@@ -41,7 +41,7 @@ export default function ContactPage() {
 
         <aside>
           <div className="panel">
-            <h2 style={{ fontSize: 18 }}>ช่องทางติดต่อ</h2>
+            <h2 style={{ fontSize: 20 }}>ช่องทางติดต่อ</h2>
             {channels.map((c) => (
               <div
                 key={c.title}
@@ -54,8 +54,8 @@ export default function ContactPage() {
               >
                 <span style={{ fontSize: 20 }}>{c.icon}</span>
                 <div>
-                  <b style={{ fontSize: 12 }}>{c.title}</b>
-                  <p style={{ fontSize: 11, color: "#888", marginTop: 3, lineHeight: 1.7 }}>
+                  <b style={{ fontSize: 15 }}>{c.title}</b>
+                  <p style={{ fontSize: 14, color: "#888", marginTop: 3, lineHeight: 1.7 }}>
                     {c.body}
                   </p>
                 </div>
@@ -64,8 +64,8 @@ export default function ContactPage() {
           </div>
 
           <div className="panel" style={{ marginTop: 15 }}>
-            <h2 style={{ fontSize: 18 }}>เวลาเปิดให้บริการ</h2>
-            <p style={{ fontSize: 12, marginTop: 8 }}>จันทร์ - เสาร์ 09:00 - 18:00 น.</p>
+            <h2 style={{ fontSize: 20 }}>เวลาเปิดให้บริการ</h2>
+            <p style={{ fontSize: 15, marginTop: 8 }}>จันทร์ - เสาร์ 09:00 - 18:00 น.</p>
             <p className="muted" style={{ marginTop: 4 }}>
               แผนที่ร้าน: เปิดใน Google Maps
             </p>

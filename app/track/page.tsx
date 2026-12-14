@@ -22,7 +22,7 @@ export default function TrackPage() {
 
       <div style={{ marginTop: 16 }}>
         <small className="eyebrow">ORDER TRACKING</small>
-        <h1 style={{ fontSize: 30, margin: "8px 0" }}>ตรวจสอบสถานะพัสดุ</h1>
+        <h1 style={{ fontSize: 36, margin: "8px 0" }}>ตรวจสอบสถานะพัสดุ</h1>
         <p className="muted">
           กรอกรหัสคำสั่งซื้อ (เช่น CSB-20261212-0001) หรือเลขที่คำสั่งซื้อ
           เพื่อดูสถานะการจัดส่งและเลขพัสดุ
@@ -34,7 +34,7 @@ export default function TrackPage() {
       </div>
 
       <div className="panel" style={{ marginTop: 25 }}>
-        <h2 style={{ fontSize: 18 }}>สถานะที่ระบบรองรับ</h2>
+        <h2 style={{ fontSize: 20 }}>สถานะที่ระบบรองรับ</h2>
         <ul style={{ marginTop: 10, listStyle: "none" }}>
           {steps.map((x) => (
             <li
@@ -45,7 +45,7 @@ export default function TrackPage() {
                 alignItems: "center",
                 padding: "7px 0",
                 borderBottom: "1px solid var(--line)",
-                fontSize: 12,
+                fontSize: 15,
               }}
             >
               <span className="badge warn" style={{ minWidth: 96, textAlign: "center" }}>

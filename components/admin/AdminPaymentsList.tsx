@@ -126,7 +126,7 @@ export default function AdminPaymentsList() {
                   </span>
                 </div>
 
-                <div style={{ fontSize: 12, display: "flex", gap: 14, flexWrap: "wrap" }}>
+                <div style={{ fontSize: 15, display: "flex", gap: 14, flexWrap: "wrap" }}>
                   <b style={{ color: "var(--red)" }}>฿{fmt(Number(p.amount))}</b>
                   <span>{p.payment_method}</span>
                   <span>อ้างอิง: {p.transfer_ref ?? "-"}</span>

@@ -178,7 +178,7 @@ export default function OrderDetailPage() {
       <div className="section-head" style={{ marginTop: 14 }}>
         <div>
           <small className="eyebrow">ORDER</small>
-          <h1 style={{ fontSize: 30, margin: "8px 0" }}>
+          <h1 style={{ fontSize: 36, margin: "8px 0" }}>
             {order.order_code ?? `#${order.order_id}`}
           </h1>
           <p className="muted">
@@ -219,21 +219,21 @@ export default function OrderDetailPage() {
       <div className="cart-layout">
         <div>
           <section className="panel">
-            <h2 style={{ fontSize: 18 }}>รายการสินค้า</h2>
+            <h2 style={{ fontSize: 20 }}>รายการสินค้า</h2>
             <div style={{ marginTop: 8 }}>
               {order.tb_order_detail.map((d) => (
                 <div key={d.tb_book.book_id} className="order-line">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={d.tb_book.image || coverFor(d.tb_book.book_id)} alt="" />
                   <div style={{ flex: 1 }}>
-                    <b style={{ fontSize: 12 }}>
+                    <b style={{ fontSize: 15 }}>
                       <Link href={`/books/${d.tb_book.book_id}`}>{d.tb_book.book_name}</Link>
                     </b>
                     <p className="muted">
                       {d.tb_book.author} · x{d.quantity}
                     </p>
                   </div>
-                  <b style={{ fontSize: 12 }}>฿{fmt(Number(d.total_item_price))}</b>
+                  <b style={{ fontSize: 15 }}>฿{fmt(Number(d.total_item_price))}</b>
                 </div>
               ))}
             </div>
@@ -244,8 +244,8 @@ export default function OrderDetailPage() {
           </section>
 
           <section className="panel" style={{ marginTop: 15 }}>
-            <h2 style={{ fontSize: 18 }}>ที่อยู่จัดส่ง (ตามวันสั่งซื้อ)</h2>
-            <p style={{ fontSize: 12, marginTop: 8, lineHeight: 1.8 }}>
+            <h2 style={{ fontSize: 20 }}>ที่อยู่จัดส่ง (ตามวันสั่งซื้อ)</h2>
+            <p style={{ fontSize: 15, marginTop: 8, lineHeight: 1.8 }}>
               {order.tb_address.address_detail}
             </p>
             <p className="muted" style={{ marginTop: 4 }}>
@@ -254,10 +254,10 @@ export default function OrderDetailPage() {
           </section>
 
           <section className="panel" style={{ marginTop: 15 }}>
-            <h2 style={{ fontSize: 18 }}>การชำระเงิน</h2>
+            <h2 style={{ fontSize: 20 }}>การชำระเงิน</h2>
             {lastPayment ? (
               <div style={{ marginTop: 8 }}>
-                <p style={{ fontSize: 12 }}>
+                <p style={{ fontSize: 15 }}>
                   สถานะสลิป:{" "}
                   <b
                     style={{

@@ -216,7 +216,7 @@ export default function AdminBooksList() {
             style={{
               border: "1px solid #ddd5d3",
               padding: "9px 12px",
-              fontSize: 12,
+              fontSize: 15,
               width: 200,
             }}
           />

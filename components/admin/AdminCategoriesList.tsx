@@ -69,7 +69,7 @@ export default function AdminCategoriesList() {
       <h1>จัดการหมวดหมู่หนังสือ</h1>
 
       <form className="panel" onSubmit={add} style={{ maxWidth: 520 }}>
-        <h2 style={{ fontSize: 18 }}>เพิ่มหมวดหมู่ใหม่</h2>
+        <h2 style={{ fontSize: 20 }}>เพิ่มหมวดหมู่ใหม่</h2>
         <label>
           ชื่อหมวดหมู่
           <input

@@ -66,7 +66,7 @@ export default async function BooksPage({
           <small className="eyebrow">
             {sort === "new" ? "NEW ARRIVALS" : "CSBOOKS COLLECTION"}
           </small>
-          <h1 style={{ fontSize: 30, margin: "8px 0" }}>{heading}</h1>
+          <h1 style={{ fontSize: 36, margin: "8px 0" }}>{heading}</h1>
           <p className="muted">พบ {books.length} รายการ</p>
         </div>
         <form action="/books" className="search" style={{ maxWidth: 340 }}>
@@ -114,7 +114,7 @@ export default async function BooksPage({
             </div>
           ) : (
             <div className="empty">
-              <p style={{ fontSize: 30 }}>🔍</p>
+              <p style={{ fontSize: 36 }}>🔍</p>
               <p style={{ marginTop: 8 }}>ไม่พบหนังสือที่ค้นหา</p>
               <p style={{ marginTop: 4 }}>
                 ลองค้นหาด้วยคำอื่น หรือเลือกหมวดหมู่ใหม่
